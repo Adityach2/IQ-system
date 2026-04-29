@@ -1,0 +1,608 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>MainteniQ Dashboard</title>
+
+    <link rel="stylesheet" href="/dashboard.css">
+
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <!-- Chart.js -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+
+<body>
+
+<div class="sidebar">
+
+    <!-- LOGO -->
+    <div class="logo">
+        <img src="/images/logo.png" class="logo-img">
+        <div>
+            <h2>MainteniQ System</h2>
+            <p>Smart Machine Maintenance</p>
+        </div>
+    </div>
+
+    <!-- MENU -->
+    <ul>
+        <li class="active"><button class="menu-button" data-section="dashboard"><i class="fa fa-home"></i> Dashboard</button></li>
+        <li><button class="menu-button" data-section="overview"><i class="fa fa-cogs"></i> Machine Overview</button></li>
+        <li><button class="menu-button" data-section="workorders"><i class="fa fa-file"></i> Work Orders</button></li>
+        <li><button id="assignedTasksBtn" class="menu-button" data-section="assignedtasks"><i class="fa fa-tasks"></i> Assigned Tasks</button></li>
+        <li><button class="menu-button" data-section="technicians"><i class="fa fa-users"></i> Technicians</button></li>
+        <li><button class="menu-button" data-section="reports"><i class="fa fa-chart-bar"></i> Reports</button></li>
+    </ul>
+
+    <!-- PROFILE -->
+    <div class="profile">
+        <i class="fa fa-user-circle"></i>
+        <div>
+            <h4>Admin User</h4>
+            <p>admin@machineiq.com</p>
+        </div>
+    </div>
+
+</div>
+
+<div class="main">
+
+    <!-- TOPBAR -->
+    <div class="topbar">
+        <div>
+            <h1 id="pageTitle">Dashboard</h1>
+            <p id="pageSubtitle">Welcome back, Admin User</p>
+        </div>
+        <div class="topbar-actions">
+            <button class="icon-btn"><i class="fa fa-bell"></i></button>
+            <button class="icon-btn"><i class="fa fa-search"></i></button>
+            <button class="user-btn"><i class="fa fa-user"></i> Admin User</button>
+        </div>
+    </div>
+
+    <div class="action-banner" id="actionBanner">Select a menu item or dashboard card to view details.</div>
+
+    <div class="page-content">
+
+        <section id="dashboard" class="page-section active">
+            <div class="cards">
+
+                <div class="card action-card" data-action="overview">
+                    <div>
+                        <i class="fa fa-industry green"></i>
+                        <p>Online Machines</p>
+                        <h2 id="onlineCount">28</h2>
+                    </div>
+                    <button class="detail-button" data-action="overview">View details</button>
+                </div>
+
+                <div class="card action-card" data-action="overview">
+                    <div>
+                        <i class="fa fa-user red"></i>
+                        <p>Machines Under Maintenance</p>
+                        <h2 id="maintenanceCount">4</h2>
+                    </div>
+                    <button class="detail-button" data-action="overview">View details</button>
+                </div>
+
+                <div class="card action-card" data-action="workorders">
+                    <div>
+                        <i class="fa fa-briefcase orange"></i>
+                        <p>Open Work Orders</p>
+                        <h2 id="openWorkOrdersCount">15</h2>
+                    </div>
+                    <button class="detail-button" data-action="workorders">View details</button>
+                </div>
+
+                <div class="card action-card" data-action="technicians">
+                    <div>
+                        <i class="fa fa-users blue"></i>
+                        <p>Technician Visits Today</p>
+                        <h2 id="technicianVisitsCount">9</h2>
+                    </div>
+                    <button class="detail-button" data-action="technicians">View details</button>
+                </div>
+
+            </div>
+
+            <div class="grid">
+
+                <div class="box machine-status">
+
+                    <div class="status-header">
+                        <h3>Machine Status</h3>
+                        <span>YEAR ▼</span>
+                    </div>
+
+                    <div class="status-wrapper">
+
+                        <div class="donut-box">
+                            <canvas id="machineChart"></canvas>
+                            <div class="center-text">70%</div>
+                        </div>
+
+                        <div class="status-info">
+
+                            <div class="status-row">
+                                <span class="line green-line"></span>
+                                <div>
+                                    <h4>Online</h4>
+                                    <p>Under free operation</p>
+                                </div>
+                            </div>
+
+                            <div class="status-row">
+                                <span class="line red-line"></span>
+                                <div>
+                                    <h4>Maintenance</h4>
+                                    <p>Needs service 20%</p>
+                                </div>
+                            </div>
+
+                            <div class="status-row">
+                                <span class="line gray-line"></span>
+                                <div>
+                                    <h4>Offline</h4>
+                                    <p>Under maintenance</p>
+                                </div>
+                            </div>
+
+                        </div>
+
+                    </div>
+
+                </div>
+
+                <div class="box">
+                    <div class="box-header">
+                        <h3>Machines</h3>
+                        <button class="section-btn" data-action="overview">View all</button>
+                    </div>
+
+                    <div class="machine" data-action="CNC-35A">
+                        <div>
+                            <strong>CNC-35A</strong> <span class="online">Online</span>
+                        </div>
+                        <div class="progress"><div class="green-bar" style="width:75%"></div></div>
+                    </div>
+
+                    <div class="machine" data-action="LAT-67D">
+                        <div>
+                            <strong>LAT-67D</strong> <span class="maint">Maintenance</span>
+                        </div>
+                        <div class="progress"><div class="red-bar" style="width:50%"></div></div>
+                    </div>
+
+                    <div class="machine" data-action="WLD-23C">
+                        <div>
+                            <strong>WLD-23C</strong> <span class="offline">Offline</span>
+                        </div>
+                        <div class="progress"><div class="gray-bar" style="width:30%"></div></div>
+                    </div>
+
+                </div>
+
+                <div class="box">
+                    <div class="box-header">
+                        <h3>Performance Overview</h3>
+                        <button class="section-btn" data-action="reports">Insight</button>
+                    </div>
+                    <canvas id="lineChart"></canvas>
+                </div>
+
+                <div class="box">
+                    <div class="box-header">
+                        <h3>Fault Reports</h3>
+                        <button class="section-btn" data-action="reports">Inspect</button>
+                    </div>
+                    <canvas id="barChart"></canvas>
+                </div>
+
+            </div>
+        </section>
+
+        <section id="overview" class="page-section">
+            <div class="section-header">
+                <div>
+                    <h2>Machines Overview</h2>
+                    <p>Machines ची full details</p>
+                </div>
+                <div class="header-actions">
+                    <input type="text" id="machineSearch" placeholder="🔍 Search Machine" />
+                    <button class="action-btn" data-action="addMachine">+ Add Machine</button>
+                </div>
+            </div>
+            <div class="table-card data-table">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Machine ID</th>
+                            <th>Name</th>
+                            <th>Status</th>
+                            <th>Last Service Date</th>
+                            <th>Location</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="machineTableBody"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <section id="workorders" class="page-section">
+            <div class="section-header">
+                <div>
+                    <h2>Work Orders</h2>
+                    <p>Maintenance requests / tasks</p>
+                </div>
+                <div class="header-actions">
+                    <button class="action-btn" data-action="createWorkOrder">+ Create Work Order</button>
+                </div>
+            </div>
+            <div class="table-card data-table">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Order ID</th>
+                            <th>Machine</th>
+                            <th>Issue</th>
+                            <th>Assigned Technician</th>
+                            <th>Status</th>
+                        </tr>
+                    </thead>
+                    <tbody id="workOrderTableBody"></tbody>
+                </table>
+            </div>
+        </section>
+
+        <section id="assignedtasks" class="page-section">
+            <div class="section-header">
+                <div>
+                    <h2>Assigned Tasks</h2>
+                    <p>Technician assigned and in-progress tasks</p>
+                </div>
+            </div>
+            <div class="table-card data-table">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Work Name</th>
+                            <th>Date</th>
+                            <th>Due Date</th>
+                            <th>Technician</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody id="assignedTasksTableBody">
+                        <tr>
+                            <td colspan="6" style="text-align: center; padding: 20px; color: #999;">No assigned tasks yet</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section id="technicians" class="page-section">
+            <div class="section-header">
+                <div>
+                    <h2>Technicians</h2>
+                    <p>Technician management</p>
+                </div>
+                <div class="header-actions">
+                    <button class="action-btn" data-action="addTechnician">+ Add Technician</button>
+                </div>
+            </div>
+            <div class="table-card data-table">
+                <table>
+                    <thead>
+                        <tr>
+                            <th>Name</th>
+                            <th>Phone</th>
+                            <th>Assigned Tasks</th>
+                            <th>Status</th>
+                            <th>Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                    </tbody>
+                </table>
+            </div>
+        </section>
+
+        <section id="reports" class="page-section">
+            <div class="section-header">
+                <div>
+                    <h2>Reports</h2>
+                    <p>Analytics page</p>
+                </div>
+            </div>
+            <div class="report-grid">
+                <div class="report-card">
+                    <h4>Monthly Performance</h4>
+                    <p>Machine uptime trends and output.</p>
+                    <button class="report-btn" data-report="monthly">View Report</button>
+                </div>
+                <div class="report-card">
+                    <h4>Fault Analysis</h4>
+                    <p>Top failure modes and counts.</p>
+                    <button class="report-btn" data-report="fault">View Report</button>
+                </div>
+                <div class="report-card">
+                    <h4>Downtime Report</h4>
+                    <p>Recent downtime by machine.</p>
+                    <button class="report-btn" data-report="downtime">View Report</button>
+                </div>
+                <div class="report-card">
+                    <h4>Efficiency</h4>
+                    <p>Overall machine efficiency percentage.</p>
+                    <button class="report-btn" data-report="efficiency">View Report</button>
+                </div>
+            </div>
+            <div class="chart-row">
+                <div class="chart-box">
+                    <h4>Monthly Performance Chart</h4>
+                    <canvas id="reportPerformanceChart"></canvas>
+                </div>
+                <div class="chart-box">
+                    <h4>Fault Analysis</h4>
+                    <canvas id="reportFaultChart"></canvas>
+                </div>
+            </div>
+            <div class="chart-row">
+                <div class="chart-box">
+                    <h4>Machine Efficiency</h4>
+                    <canvas id="reportEfficiencyChart"></canvas>
+                </div>
+            </div>
+        </section>
+
+        <section id="settings" class="page-section">
+            <div class="section-header">
+                <div>
+                    <h2>Settings</h2>
+                    <p>System configuration</p>
+                </div>
+            </div>
+            <div class="setting-layout">
+                <div class="setting-panel">
+                    <h4>Profile Settings</h4>
+                    <div class="setting-field">
+                        <label>Name</label>
+                        <input type="text" value="Admin User" readonly />
+                    </div>
+                    <div class="setting-field">
+                        <label>Email</label>
+                        <input type="text" value="admin@machineiq.com" readonly />
+                    </div>
+                    <div class="setting-field">
+                        <label>Role</label>
+                        <input type="text" value="Administrator" readonly />
+                    </div>
+                    <button class="action-btn" data-action="profile">View Profile</button>
+                </div>
+                <div class="setting-panel">
+                    <h4>Change Password</h4>
+                    <div class="setting-field">
+                        <label>Current Password</label>
+                        <input type="password" placeholder="Current password" />
+                    </div>
+                    <div class="setting-field">
+                        <label>New Password</label>
+                        <input type="password" placeholder="New password" />
+                    </div>
+                    <div class="setting-field">
+                        <label>Confirm Password</label>
+                        <input type="password" placeholder="Confirm password" />
+                    </div>
+                    <button class="action-btn" data-action="changePassword">Save Password</button>
+                </div>
+            </div>
+            <div class="setting-layout">
+                <div class="setting-panel">
+                    <h4>System Preferences</h4>
+                    <div class="setting-field">
+                        <label>Theme</label>
+                        <select>
+                            <option>Light</option>
+                            <option>Dark</option>
+                        </select>
+                    </div>
+                    <div class="setting-field">
+                        <label>Language</label>
+                        <select>
+                            <option>English</option>
+                            <option>Marathi</option>
+                        </select>
+                    </div>
+                </div>
+                <div class="setting-panel">
+                    <h4>Notifications</h4>
+                    <div class="setting-field">
+                        <label><input type="checkbox" checked /> Email alerts</label>
+                    </div>
+                    <div class="setting-field">
+                        <label><input type="checkbox" checked /> SMS alerts</label>
+                    </div>
+                    <div class="setting-field">
+                        <label><input type="checkbox" /> Maintenance reminders</label>
+                    </div>
+                </div>
+            </div>
+            <div class="profile-card" data-section="profile">
+                <div>
+                    <h4>Admin User</h4>
+                    <p>admin@machineiq.com</p>
+                </div>
+                <button class="action-btn" data-action="profile">Logout</button>
+            </div>
+        </section>
+
+        <section id="profile" class="page-section">
+            <div class="section-header">
+                <div>
+                    <h2>Profile Page</h2>
+                    <p>Name, Email, Role, logout available here.</p>
+                </div>
+            </div>
+            <div class="setting-panel">
+                <div class="setting-field">
+                    <label>Name</label>
+                    <input type="text" value="Admin User" readonly />
+                </div>
+                <div class="setting-field">
+                    <label>Email</label>
+                    <input type="text" value="admin@machineiq.com" readonly />
+                </div>
+                <div class="setting-field">
+                    <label>Role</label>
+                    <input type="text" value="Administrator" readonly />
+                </div>
+                <button class="action-btn" data-action="logout">Logout</button>
+            </div>
+        </section>
+
+    </div>
+
+    <!-- MACHINE FORM MODAL -->
+    <div id="machineModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" id="machineCloseBtn">&times;</span>
+            <h2 id="machineModalTitle">Add Machine</h2>
+            <form id="machineForm">
+                <div class="form-group">
+                    <label>Machine ID</label>
+                    <input type="text" id="machineId" placeholder="e.g., CNC-35A" required />
+                </div>
+                <div class="form-group">
+                    <label>Name</label>
+                    <input type="text" id="machineName" placeholder="Machine Name" required />
+                </div>
+                <div class="form-group">
+                    <label>Status</label>
+                    <select id="machineStatus" required>
+                        <option value="Online">Online</option>
+                        <option value="Maintenance">Maintenance</option>
+                        <option value="Offline">Offline</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>Last Service Date</label>
+                    <input type="date" id="machineLastService" required />
+                </div>
+                <div class="form-group">
+                    <label>Location</label>
+                    <input type="text" id="machineLocation" placeholder="e.g., Pune" required />
+                </div>
+                <div class="form-actions">
+                    <button type="submit" class="submit-btn" id="machineSubmitBtn">Save Machine</button>
+                    <button type="button" class="cancel-btn" id="machineCancelBtn">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- TECHNICIAN FORM MODAL -->
+    <div id="technicianModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn">&times;</span>
+            <h2 id="modalTitle">Add Technician</h2>
+            <form id="technicianForm">
+                <div class="form-group">
+                    <label>Name</label>
+                    <input type="text" id="techName" placeholder="Technician Name" required />
+                </div>
+                <div class="form-group">
+                    <label>Phone</label>
+                    <input type="text" id="techPhone" placeholder="+91 XXXXX XXXXX" required />
+                </div>
+                <div class="form-group">
+                    <label>Status</label>
+                    <select id="techStatus" required>
+                        <option value="Available">Available</option>
+                        <option value="Busy">Busy</option>
+                    </select>
+                </div>
+                <div class="form-actions">
+                    <button type="submit" class="submit-btn">Save Technician</button>
+                    <button type="button" class="cancel-btn" id="cancelBtn">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- WORK ORDER FORM MODAL -->
+    <div id="workOrderModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="workOrderModalTitle">Create Work Order</h2>
+                <button class="close-btn">&times;</button>
+            </div>
+            <form id="workOrderForm">
+                <div class="form-group">
+                    <label for="workOrderMachine">Machine</label>
+                    <select id="workOrderMachine" required>
+                        <option value="">Select Machine</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="workOrderIssue">Issue Description</label>
+                    <textarea id="workOrderIssue" placeholder="Describe the maintenance issue..." required></textarea>
+                </div>
+                <div class="form-group">
+                    <label for="workOrderTechnician">Assign Technician</label>
+                    <select id="workOrderTechnician" required>
+                        <option value="">Select Technician</option>
+                    </select>
+                </div>
+                <div class="form-actions">
+                    <button type="submit" class="submit-btn">Create Work Order</button>
+                    <button type="button" class="cancel-btn" id="workOrderCancelBtn">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- DATE DETAILS MODAL -->
+    <div id="dateModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Date Details</h2>
+                <button class="close-btn">&times;</button>
+            </div>
+            <div id="dateDetails">
+                <p><strong>Created Date:</strong> <span id="createdDateDisplay"></span></p>
+                <p><strong>Due Date:</strong> <span id="dueDateDisplay"></span></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- REASSIGN TECHNICIAN MODAL -->
+    <div id="reassignModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Reassign Technician</h2>
+                <button class="close-btn">&times;</button>
+            </div>
+            <form id="reassignForm">
+                <div class="form-group">
+                    <label for="reassignTechnician">Select New Technician</label>
+                    <select id="reassignTechnician" required>
+                        <option value="">Select Technician</option>
+                    </select>
+                </div>
+                <div class="form-actions">
+                    <button type="submit" class="submit-btn">Reassign Task</button>
+                    <button type="button" class="cancel-btn" id="reassignCancelBtn">Cancel</button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+</div>
+
+<script src="/dashboard.js"></script>
+
+</body>
+</html>

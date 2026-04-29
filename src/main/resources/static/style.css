@@ -1,0 +1,181 @@
+body {
+    margin: 0;
+    font-family: 'Segoe UI', sans-serif;
+    background: url('images/bg.png') no-repeat center;
+    background-size: cover;
+}
+
+/* FULL SCREEN BLUR OVERLAY */
+.background {
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(1px);
+    height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* MAIN GLASS CARD */
+.main-card {
+    width: 520px;
+    border-radius: 20px;
+    background: rgba(255, 255, 255, 0.85);
+    padding: 25px;
+    box-shadow: 0 20px 50px rgba(0,0,0,0.2);
+}
+
+/* HEADER */
+.header {
+    text-align: center;
+    margin-bottom: 15px;
+}
+
+.header h1 {
+    margin: 10px 0 5px;
+    color: #2c3e50;
+    font-size: 30px;
+    font-weight: 600;
+}
+
+.header p {
+    color: #6b7280;
+    font-size: 14px;
+}
+
+/* LOGO */
+.logo {
+    font-size: 42px;
+    color: #3b82f6;
+    position: relative;
+}
+
+.logo .wrench {
+    position: absolute;
+    left: 12px;
+    top: 10px;
+    color: #f97316;
+    font-size: 20px;
+}
+
+/* LOGIN CARD */
+.login-card {
+    background: #ffffff;
+    border-radius: 20px;
+    padding: 30px;
+    text-align: center;
+    box-shadow: 0 12px 30px rgba(0,0,0,0.1);
+}
+
+/* USER ICON */
+.user-icon-circle {
+    width: 80px;
+    height: 80px;
+    background: #eaf2ff;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin: auto;
+    font-size: 34px;
+    color: #3b82f6;
+}
+
+/* TITLE */
+.login-card h2 {
+    margin: 15px 0;
+    font-weight: 600;
+}
+
+/* TOGGLE BUTTON */
+.toggle {
+    display: flex;
+    background: #e5e7eb;
+    border-radius: 12px;
+    overflow: hidden;
+    margin: 15px 0;
+}
+
+.toggle button {
+    flex: 1;
+    padding: 11px;
+    border: none;
+    background: transparent;
+    cursor: pointer;
+    font-weight: 500;
+    font-size: 14px;
+}
+
+.toggle .active {
+    background: linear-gradient(to right, #2563eb, #3b82f6);
+    color: white;
+}
+
+/* INPUT BOX */
+.input-box {
+    display: flex;
+    align-items: center;
+    background: #f9fafb;
+    margin: 12px 0;
+    padding: 13px;
+    border-radius: 12px;
+    position: relative;
+    border: 1px solid #e5e7eb;
+}
+
+.input-box i {
+    color: #6b7280;
+    font-size: 14px;
+}
+
+.input-box input {
+    border: none;
+    outline: none;
+    flex: 1;
+    margin-left: 10px;
+    background: transparent;
+    font-size: 14px;
+}
+
+/* EYE ICON */
+.eye {
+    position: absolute;
+    right: 12px;
+    cursor: pointer;
+    color: #6b7280;
+}
+
+/* OPTIONS */
+.options {
+    display: flex;
+    justify-content: space-between;
+    font-size: 13px;
+    margin: 10px 0;
+}
+
+.options a {
+    color: #2563eb;
+    text-decoration: none;
+}
+
+/* LOGIN BUTTON */
+.login-btn {
+    width: 100%;
+    padding: 14px;
+    background: linear-gradient(to right, #2563eb, #3b82f6);
+    border: none;
+    color: white;
+    border-radius: 12px;
+    margin-top: 12px;
+    cursor: pointer;
+    font-size: 16px;
+    font-weight: 500;
+}
+
+/* SWITCH TEXT */
+.switch {
+    margin-top: 18px;
+    color: #16a34a;
+    cursor: pointer;
+    font-size: 14px;
+    font-weight: 500;
+}
