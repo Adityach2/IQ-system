@@ -383,6 +383,22 @@ body {
     width: 90%;
     position: relative;
 }
+.modal-content.modal-lg {
+    max-width: 800px;
+}
+.modal-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+    border-bottom: 1px solid #f1f5f9;
+    padding-bottom: 15px;
+}
+.modal-header h2 {
+    margin: 0;
+    font-size: 1.4rem;
+    color: #0f172a;
+}
 .close-btn {
     position: absolute;
     right: 20px;
@@ -505,9 +521,16 @@ body {
     margin-bottom: 24px;
 }
 .status-header h3 { margin: 0; }
-.status-header span {
+.status-header span, .year-btn {
     color: #94a3b8;
     font-size: 0.95rem;
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-weight: 600;
+}
+.year-btn:hover {
+    color: #0f172a;
 }
 .status-wrapper {
     display: flex;
@@ -610,3 +633,83 @@ body {
 .page-section.active {
     display: block;
 }
+
+.logout-btn {
+    width: 100%;
+    margin-top: 15px;
+    padding: 10px;
+    border: none;
+    border-radius: 10px;
+    background: #ef4444;
+    color: white;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.logout-btn:hover {
+    background: #dc2626;
+    transform: scale(1.05);
+}
+
+.main {
+    position: relative;
+    z-index: 10;
+}
+
+button {
+    cursor: pointer;
+    pointer-events: auto;
+}
+
+.status-badge {
+    padding: 6px 12px;
+    border-radius: 8px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    display: inline-block;
+}
+.status-badge.pending { background: #fee2e2; color: #ef4444; }
+.status-badge.in-progress { background: #fef3c7; color: #f59e0b; }
+.status-badge.done { background: #dcfce7; color: #22c55e; }
+
+/* Technician Table Alignment */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 20px;
+    background: white;
+}
+th {
+    text-align: left;
+    padding: 15px;
+    color: #64748b;
+    border-bottom: 2px solid #f1f5f9;
+    font-weight: 600;
+}
+td {
+    padding: 15px;
+    border-bottom: 1px solid #f1f5f9;
+    color: #1e293b;
+}
+.tech-action-btn {
+    padding: 8px 16px;
+    border-radius: 8px;
+    border: none;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.3s;
+    background: #2563eb;
+    color: white;
+}
+.tech-action-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 12px rgba(37,99,235,0.2);
+}
+.tech-action-btn.complete {
+    background: #22c55e;
+}
+.tech-action-btn.complete:hover {
+    box-shadow: 0 4px 12px rgba(34,197,94,0.2);
+}
+

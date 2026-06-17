@@ -43,7 +43,8 @@ function login() {
             localStorage.setItem("username", username);
 
             // 🚀 Redirect
-            if (data.includes("ADMIN")) {
+            // 🚀 Redirect based on selected ROLE
+            if (role === "ADMIN") {
                 window.location.href = "/dashboard.html";
             } 
             else {

@@ -13,6 +13,11 @@ const workOrderForm = document.getElementById('workOrderForm');
 const dateModal = document.getElementById('dateModal');
 const reassignModal = document.getElementById('reassignModal');
 const reassignForm = document.getElementById('reassignForm');
+const chartModal = document.getElementById('chartModal');
+const modalChartCanvas = document.getElementById('modalChartCanvas');
+let modalChartInstance = null;
+const yearModal = document.getElementById('yearModal');
+const yearSelector = document.getElementById('yearSelector');
 
 // ================== DATA ==================
 let machines = JSON.parse(localStorage.getItem('machines')) || [
@@ -41,7 +46,7 @@ let editingTechnician = null;
 
 const sectionData = {
     dashboard: { title: 'Dashboard', subtitle: 'Welcome back, Admin User' },
-    overview: { title: 'Machine Overview', subtitle: 'Machines ची full details' },
+    overview: { title: 'Machine Overview', subtitle: 'Full details of all machines' },
     workorders: { title: 'Work Orders', subtitle: 'Maintenance requests / tasks' },
     assignedtasks: { title: 'Assigned Tasks', subtitle: 'Technician assigned and in-progress tasks' },
     technicians: { title: 'Technicians', subtitle: 'Technician management' },
@@ -82,9 +87,18 @@ function updateDashboardCounts() {
 }
 
 // ================== BANNER ==================
+let bannerTimeout;
 function showBanner(message) {
     if (!actionBanner) return;
     actionBanner.textContent = message;
+    actionBanner.style.display = 'block';
+    
+    if (bannerTimeout) {
+        clearTimeout(bannerTimeout);
+    }
+    bannerTimeout = setTimeout(() => {
+        actionBanner.style.display = 'none';
+    }, 3000);
 }
 
 // ================== SECTION NAVIGATION ==================
@@ -332,6 +346,107 @@ function closeReassignModal() {
     reassignForm.reset();
 }
 
+// ================== CHART MODALS ==================
+function openChartModal(reportType) {
+    const titleMap = {
+        'monthly': 'Monthly Performance Report',
+        'fault': 'Fault Analysis Report',
+        'downtime': 'Downtime Analysis Report',
+        'efficiency': 'Machine Efficiency Report'
+    };
+
+    document.getElementById('chartModalTitle').textContent = titleMap[reportType] || 'Report Chart';
+    
+    if (modalChartInstance) {
+        modalChartInstance.destroy();
+    }
+
+    const ctx = modalChartCanvas.getContext('2d');
+    let config = {};
+
+    if (reportType === 'monthly') {
+        config = {
+            type: 'line',
+            data: {
+                labels: ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun'],
+                datasets: [{
+                    label: 'Performance %',
+                    data: [78, 82, 79, 85, 88, 90],
+                    borderColor: '#2563eb',
+                    backgroundColor: 'rgba(59,130,246,0.18)',
+                    fill: true,
+                    tension: 0.3,
+                    pointRadius: 6
+                }]
+            },
+            options: { responsive: true, maintainAspectRatio: false }
+        };
+    } else if (reportType === 'fault') {
+        config = {
+            type: 'bar',
+            data: {
+                labels: ['Sensor', 'Power', 'Motor', 'Network'],
+                datasets: [{
+                    label: 'Number of Faults',
+                    data: [12, 18, 26, 9],
+                    backgroundColor: ['#10b981', '#f97316', '#ef4444', '#6366f1']
+                }]
+            },
+            options: { responsive: true, maintainAspectRatio: false }
+        };
+    } else if (reportType === 'downtime') {
+        config = {
+            type: 'bar',
+            data: {
+                labels: ['CNC-35A', 'LAT-67D', 'WLD-23C', 'PRS-89Q'],
+                datasets: [{
+                    label: 'Downtime (Hours)',
+                    data: [5, 12, 3, 8],
+                    backgroundColor: '#f87171'
+                }]
+            },
+            options: { responsive: true, maintainAspectRatio: false }
+        };
+    } else if (reportType === 'efficiency') {
+        config = {
+            type: 'doughnut',
+            data: {
+                labels: ['Efficient', 'Idle', 'Maintenance'],
+                datasets: [{
+                    data: [72, 18, 10],
+                    backgroundColor: ['#22c55e', '#f59e0b', '#ef4444'],
+                    borderWidth: 0
+                }]
+            },
+            options: { responsive: true, maintainAspectRatio: false }
+        };
+    }
+
+    modalChartInstance = new Chart(ctx, config);
+    chartModal.classList.add('active');
+}
+
+function closeChartModal() {
+    chartModal.classList.remove('active');
+}
+
+// ================== YEAR SELECTOR ==================
+if (yearSelector) {
+    yearSelector.addEventListener('click', () => {
+        yearModal.classList.add('active');
+    });
+}
+
+document.getElementById('yearCloseBtn')?.addEventListener('click', () => {
+    yearModal.classList.remove('active');
+});
+
+document.getElementById('applyYearBtn')?.addEventListener('click', () => {
+    const year = document.getElementById('selectedYear').value;
+    showBanner(`📅 Dashboard filtered for year ${year}`);
+    yearModal.classList.remove('active');
+});
+
 // ================== EVENT HANDLERS ==================
 document.addEventListener('DOMContentLoaded', () => {
     // Sidebar menu clicks
@@ -351,28 +466,15 @@ document.querySelectorAll('.sidebar button.menu-button').forEach(button => {
 });
 
 
-// 🔥 REPORT BUTTON FIX (इथे टाक)
+// 🔥 REPORT BUTTON FIX
 document.querySelectorAll('.report-btn').forEach(btn => {
     btn.addEventListener('click', () => {
         const report = btn.dataset.report;
-
-        if (report === 'monthly') {
-            showBanner('📊 Monthly Performance Opened');
-            document.getElementById('reportPerformanceChart')?.scrollIntoView({behavior:'smooth'});
-        }
-        else if (report === 'fault') {
-            showBanner('⚠️ Fault Analysis Opened');
-            document.getElementById('reportFaultChart')?.scrollIntoView({behavior:'smooth'});
-        }
-        else if (report === 'downtime') {
-            showBanner('⏱️ Downtime Report Opened');
-        }
-        else if (report === 'efficiency') {
-            showBanner('⚡ Efficiency Report Opened');
-            document.getElementById('reportEfficiencyChart')?.scrollIntoView({behavior:'smooth'});
-        }
+        openChartModal(report);
     });
 });
+
+document.getElementById('chartCloseBtn').addEventListener('click', closeChartModal);
     // Date link handler
     document.addEventListener('click', (event) => {
         if (event.target.classList.contains('date-link')) {
@@ -563,6 +665,8 @@ document.querySelectorAll('.report-btn').forEach(btn => {
         if (event.target === workOrderModal) closeWorkOrderModal();
         if (event.target === dateModal) closeDateModal();
         if (event.target === reassignModal) closeReassignModal();
+        if (event.target === chartModal) closeChartModal();
+        if (event.target === yearModal) yearModal.classList.remove('active');
     });
 
     // Page action buttons
@@ -575,6 +679,8 @@ document.querySelectorAll('.report-btn').forEach(btn => {
                 openTechnicianModal();
             } else if (action === 'createWorkOrder') {
                 openWorkOrderModal();
+            } else if (sectionData[action]) {
+                showSection(action);
             }
         });
     });
@@ -732,3 +838,15 @@ function initializeCharts() {
         });
     }
 }
+
+// ✅ LOGOUT BUTTON CLICK
+document.getElementById("logoutBtn").addEventListener("click", function () {
+
+    // clear saved login
+    localStorage.removeItem("username");
+    localStorage.removeItem("userRole");
+
+    // redirect to login page
+    window.location.href = "/login.html";
+});
+

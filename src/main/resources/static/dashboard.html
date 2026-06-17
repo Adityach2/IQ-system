@@ -1,7 +1,9 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <title>MainteniQ Dashboard</title>
+    <meta charset="UTF-8">
+    <link rel="icon" href="data:;base64,iVBORw0KGgo=">
+    <title>MaintenIQ Dashboard</title>
 
     <link rel="stylesheet" href="/dashboard.css">
 
@@ -20,7 +22,7 @@
     <div class="logo">
         <img src="/images/logo.png" class="logo-img">
         <div>
-            <h2>MainteniQ System</h2>
+            <h2>MaintenIQ System</h2>
             <p>Smart Machine Maintenance</p>
         </div>
     </div>
@@ -43,6 +45,10 @@
             <p>admin@machineiq.com</p>
         </div>
     </div>
+
+    <button class="logout-btn" id="logoutBtn">
+    <i class="fa fa-sign-out-alt"></i> Logout
+</button>
 
 </div>
 
@@ -112,7 +118,7 @@
 
                     <div class="status-header">
                         <h3>Machine Status</h3>
-                        <span>YEAR ▼</span>
+                        <button class="year-btn" id="yearSelector">YEAR ▼</button>
                     </div>
 
                     <div class="status-wrapper">
@@ -206,7 +212,7 @@
             <div class="section-header">
                 <div>
                     <h2>Machines Overview</h2>
-                    <p>Machines ची full details</p>
+                    <p>Full details of all machines</p>
                 </div>
                 <div class="header-actions">
                     <input type="text" id="machineSearch" placeholder="🔍 Search Machine" />
@@ -600,9 +606,38 @@
         </div>
     </div>
 
+    <!-- CHART MODAL -->
+    <div id="chartModal" class="modal">
+        <div class="modal-content modal-lg">
+            <div class="modal-header">
+                <h2 id="chartModalTitle">Report Chart</h2>
+                <button class="close-btn" id="chartCloseBtn">&times;</button>
+            </div>
+            <div class="modal-body" style="padding: 20px 0;">
+                <canvas id="modalChartCanvas" style="max-height: 400px; width: 100%;"></canvas>
+            </div>
+        </div>
+    </div>
+
+    <!-- YEAR MODAL -->
+    <div id="yearModal" class="modal">
+        <div class="modal-content">
+            <span class="close-btn" id="yearCloseBtn">&times;</span>
+            <h2>Select Year</h2>
+            <div class="form-group">
+                <select id="selectedYear" style="width: 100%; padding: 10px; border-radius: 8px;">
+                    <option value="2026">2026 (Current)</option>
+                    <option value="2025">2025</option>
+                    <option value="2024">2024</option>
+                </select>
+            </div>
+            <button class="submit-btn" id="applyYearBtn">Apply Filter</button>
+        </div>
+    </div>
+
 </div>
 
-<script src="/dashboard.js"></script>
+<script src="/dashboard.js" charset="utf-8"></script>
 
 </body>
 </html>

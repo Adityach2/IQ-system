@@ -1,0 +1,248 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Technician Dashboard | MainteniQ</title>
+    <link rel="stylesheet" href="dashboard.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        /* Extra safety styles for table alignment */
+        .box table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+        .box th {
+            text-align: left;
+            padding: 12px 15px;
+            background: #f8fafc;
+            color: #64748b;
+            font-weight: 600;
+            border-bottom: 2px solid #e2e8f0;
+        }
+        .box td {
+            padding: 15px;
+            border-bottom: 1px solid #f1f5f9;
+            vertical-align: middle;
+        }
+
+        /* Modal Styles */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            backdrop-filter: blur(4px);
+        }
+        .modal-content {
+            background: white;
+            margin: 10% auto;
+            padding: 30px;
+            width: 400px;
+            border-radius: 15px;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 20px;
+        }
+        .close {
+            font-size: 24px;
+            cursor: pointer;
+            color: #64748b;
+        }
+        .input-group {
+            margin-bottom: 15px;
+        }
+        .input-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 600;
+            color: #475569;
+        }
+        .input-group input {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #e2e8f0;
+            border-radius: 8px;
+            box-sizing: border-box;
+        }
+    </style>
+</head>
+<body>
+
+<div class="sidebar">
+    <div class="logo">
+        <h2>MainteniQ System</h2>
+        <p>Technician Panel</p>
+    </div>
+
+    <ul>
+        <li class="active">
+            <button class="menu-button" data-section="dashboard">
+                <i class="fa fa-home"></i> Dashboard
+            </button>
+        </li>
+        <li>
+            <button class="menu-button" data-section="tasks">
+                <i class="fa fa-tasks"></i> My Tasks
+            </button>
+        </li>
+        <li>
+            <button class="menu-button" data-section="machines">
+                <i class="fa fa-cogs"></i> Machines
+            </button>
+        </li>
+        <li>
+            <button class="menu-button" data-section="reports">
+                <i class="fa fa-chart-bar"></i> Reports
+            </button>
+        </li>
+        <li>
+            <button class="menu-button" data-section="settings">
+                <i class="fa fa-gear"></i> Settings
+            </button>
+        </li>
+    </ul>
+
+    <div class="profile">
+        <i class="fa fa-user-circle"></i>
+        <div>
+            <h4 id="profileName">Technician</h4>
+            <p id="profileEmail">tech@machineiq.com</p>
+        </div>
+    </div>
+
+    <button id="logoutBtn" class="logout-btn">Logout</button>
+</div>
+
+<div class="main">
+    <div class="topbar">
+        <div>
+            <h1 id="topbarTitle">Technician Dashboard</h1>
+            <p id="topbarSubtitle">Welcome back</p>
+        </div>
+    </div>
+
+    <!-- DASHBOARD SECTION -->
+    <section id="dashboard" class="page-section active">
+        <div class="cards">
+            <div class="card">
+                <div>
+                    <i class="fa fa-tasks blue"></i>
+                    <p>Assigned Tasks</p>
+                    <h2 id="totalAssigned">0</h2>
+                </div>
+                <button class="detail-button" data-action="tasks">View details</button>
+            </div>
+
+            <div class="card">
+                <div>
+                    <i class="fa fa-check green"></i>
+                    <p>Completed Tasks</p>
+                    <h2 id="totalCompleted">0</h2>
+                </div>
+                <button class="detail-button" data-action="reports">View details</button>
+            </div>
+
+            <div class="card">
+                <div>
+                    <i class="fa fa-tools orange"></i>
+                    <p>Machines Checked</p>
+                    <h2 id="totalMachines">0</h2>
+                </div>
+                <button class="detail-button" data-action="machines">View details</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- TASKS SECTION -->
+    <section id="tasks" class="page-section">
+        <div class="box">
+            <h2>Your Assigned Tasks</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th style="width: 20%;">Machine</th>
+                        <th style="width: 35%;">Issue</th>
+                        <th style="width: 20%;">Status</th>
+                        <th style="width: 25%;">Action</th>
+                    </tr>
+                </thead>
+                <tbody id="taskTableBody">
+                    <tr>
+                        <td colspan="4" style="text-align:center; padding: 30px; color: #94a3b8;">
+                            <i class="fa fa-spinner fa-spin"></i> Loading your tasks...
+                        </td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- MACHINES SECTION -->
+    <section id="machines" class="page-section">
+        <div class="box">
+            <h2>Machines Overview</h2>
+            <div id="machineList" class="machine-grid">
+                <!-- Dynamic Content -->
+            </div>
+        </div>
+    </section>
+
+    <!-- REPORTS SECTION -->
+    <section id="reports" class="page-section">
+        <div class="box">
+            <h2>Performance Summary</h2>
+            <div class="stats-container" style="padding: 20px;">
+                <p>Track your maintenance efficiency and completed reports here.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- SETTINGS SECTION -->
+    <section id="settings" class="page-section">
+        <div class="box">
+            <h2>Account Settings</h2>
+            <div style="padding: 20px;">
+                <button class="tech-action-btn" id="openPasswordBtn">Change Password</button>
+            </div>
+        </div>
+    </section>
+</div>
+
+<!-- Password Modal -->
+<div id="passwordModal" class="modal">
+    <div class="modal-content">
+        <div class="modal-header">
+            <h3>Change Password</h3>
+            <span class="close" id="closePassword">&times;</span>
+        </div>
+        <form id="passwordForm">
+            <div class="input-group">
+                <label>Current Password</label>
+                <input type="password" required>
+            </div>
+            <div class="input-group">
+                <label>New Password</label>
+                <input type="password" id="newPass" required>
+            </div>
+            <div class="input-group">
+                <label>Confirm New Password</label>
+                <input type="password" id="confirmPass" required>
+            </div>
+            <button type="submit" class="tech-action-btn" style="width:100%">Update Password</button>
+        </form>
+    </div>
+</div>
+
+<script src="technician.js"></script>
+</body>
+</html>

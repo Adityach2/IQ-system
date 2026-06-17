@@ -1,0 +1,209 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MaintenIQ Login</title>
+
+<link rel="stylesheet" href="style.css">
+
+<link rel="stylesheet"
+href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+</head>
+
+<body>
+
+<div class="background">
+
+    <div class="main-card">
+
+        <div class="header">
+            <div class="logo">
+                <i class="fa-solid fa-gear"></i>
+                <i class="fa-solid fa-wrench wrench"></i>
+            </div>
+
+            <h1>MaintenIQ System</h1>
+            <p>Smart Machine Maintenance</p>
+        </div>
+
+        <div class="login-card">
+
+            <div class="user-icon-circle">
+                <i class="fa-solid fa-user"></i>
+            </div>
+
+            <h2>Login to MaintenIQ</h2>
+
+            <div class="toggle">
+
+                <button id="adminBtn"
+                        class="active"
+                        onclick="setRole('admin',this)">
+                    Admin Login
+                </button>
+
+                <button id="techBtn"
+                        onclick="setRole('tech',this)">
+                    Technician Login
+                </button>
+
+            </div>
+
+            <div class="input-box">
+                <i class="fa-solid fa-user"></i>
+
+                <input
+                    type="text"
+                    id="username"
+                    placeholder="Enter your username">
+            </div>
+
+            <div class="input-box">
+                <i class="fa-solid fa-lock"></i>
+
+                <input
+                    type="password"
+                    id="password"
+                    placeholder="Enter your password">
+
+                <i class="fa-solid fa-eye eye"
+                   onclick="togglePassword()"></i>
+            </div>
+
+            <div class="options">
+                <label>
+                    <input type="checkbox">
+                    Remember Me
+                </label>
+
+                <a href="#">Forgot Password?</a>
+            </div>
+
+            <button class="login-btn"
+                    onclick="login()">
+                Login
+            </button>
+
+            <p id="result"></p>
+
+        </div>
+
+    </div>
+
+</div>
+
+<script>
+
+let role = "ADMIN";
+
+function setRole(selectedRole, button){
+
+    role = selectedRole;
+
+    document.getElementById("adminBtn")
+    .classList.remove("active");
+
+    document.getElementById("techBtn")
+    .classList.remove("active");
+
+    button.classList.add("active");
+}
+
+function togglePassword(){
+
+    let password =
+    document.getElementById("password");
+
+    if(password.type === "password"){
+
+        password.type = "text";
+
+    }else{
+
+        password.type = "password";
+    }
+}
+
+function login(){
+
+    let username =
+    document.getElementById("username")
+    .value.trim();
+
+    let password =
+    document.getElementById("password")
+    .value.trim();
+
+    if(username === "" || password === ""){
+
+        document.getElementById("result").innerHTML =
+        "⚠️ Please enter username & password";
+
+        return;
+    }
+
+    fetch(
+        `/api/login?username=${username}&password=${password}`,
+        {
+            method:"POST"
+        }
+    )
+
+    .then(response => response.text())
+
+    .then(data => {
+
+        document.getElementById("result")
+        .innerHTML = data;
+
+        if(data.includes("ADMIN")){
+
+            localStorage.setItem(
+                "userRole",
+                "ADMIN"
+            );
+
+            localStorage.setItem(
+                "username",
+                username
+            );
+
+            window.location.href =
+            "/dashboard.html";
+        }
+
+        else if(
+            data.includes("TECHNICIAN")
+        ){
+
+            localStorage.setItem(
+                "userRole",
+                "TECHNICIAN"
+            );
+
+            localStorage.setItem(
+                "username",
+                username
+            );
+
+            window.location.href =
+            "/technician.html";
+        }
+    })
+
+    .catch(error => {
+
+        console.log(error);
+
+        document.getElementById("result")
+        .innerHTML =
+        "⚠️ Server Error";
+    });
+}
+
+</script>
+
+</body>
+</html>
